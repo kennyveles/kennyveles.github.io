@@ -62,10 +62,9 @@ h1,h2,h3{text-wrap:balance}
 [data-view]{display:none}[data-view].on{display:block}
 
 /* site nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(238,236,232,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1.5px solid var(--ink)}
+.nav{position:sticky;top:calc(38px + env(safe-area-inset-top,0px));z-index:40;background:rgba(238,236,232,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1.5px solid var(--ink)}
 .nav .w{display:flex;align-items:center;justify-content:space-between;height:54px;gap:16px}
 .nav b{font-family:var(--hand);font-weight:400;font-size:30px;line-height:1}
-.nav .home{color:inherit;text-decoration:none;cursor:pointer}.nav .home:hover b{opacity:.7}
 .nav ul{display:flex;gap:24px;font-family:var(--type);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
 .nav ul a{text-decoration:none;color:var(--mut)}
 .nav ul a:hover{color:var(--ink);text-decoration:line-through}
@@ -332,10 +331,15 @@ h1,h2,h3{text-wrap:balance}
 </head>
 <body>
 
+<nav class="sw" aria-label="Vistas"><div class="in" role="tablist">
+  <span class="tag">Web 1 · versión cuaderno</span>
+  <button role="tab" data-go="site" aria-selected="true">Página</button>
+  <button role="tab" data-go="notes" aria-selected="false">Notas de dirección</button>
+</div></nav>
 
 <div data-view="site" class="on">
 <header class="nav"><div class="w">
-  <a class="home" href="#" aria-label="Ir al inicio"><b>Kenny Montoya</b></a>
+  <b>Kenny Montoya</b>
   <ul><li><a href="#work">Trabajo</a></li><li><a href="#services">Servicios</a></li><li><a href="#method">Método</a></li><li><a href="#about">Sobre mí</a></li></ul>
   <a class="cta" href="#contact">Hablemos</a>
 </div></header>
@@ -601,6 +605,82 @@ h1,h2,h3{text-wrap:balance}
 </section>
 </div>
 
+<main data-view="notes"><div class="notes">
+  <p class="lab">Fase 3 · versión cuaderno</p>
+  <h1>Notas de dirección</h1>
+  <p class="lede">La base es la dirección A, la más clara de las tres. Lo actoral se va a la Web 2 y aquí sólo queda como parte de tu historia.</p>
 
+  <h2>Qué cambia en esta versión</h2>
+  <div class="two">
+    <div class="box" style="--c:#b3261e"><h3>Estilo del álbum</h3><ul>
+      <li>Papel claro, tinta negra y rojo de chincheta como único acento.</li>
+      <li>Letra a mano para titulares y notas; máquina de escribir para etiquetas.</li>
+      <li>Fotos como copias pegadas con cinta o chincheta, algo torcidas.</li>
+      <li>Tachones, flechas y círculos como forma de subrayar.</li>
+    </ul></div>
+    <div class="box"><h3>Dónde va cada cosa</h3><ul>
+      <li>Servicios: hoja limpia, sin collage ni historia personal.</li>
+      <li>Método: ahora es sección propia, con notas al margen de tu historia.</li>
+      <li>Sobre mí: el collage completo. Aquí vive el circo. Sin enlace a la web de actor y modelo.</li>
+      <li>Home, Trabajo y Contacto: el estilo, sin biografía.</li>
+    </ul></div>
+  </div>
+  <p class="lede" style="margin-top:14px">Sigue una mención fuera de esas dos secciones: «También delante de la cámara», en el caso Error de lectura. Es parte de tu papel en el proyecto; dime si la quito.</p>
+
+  <h2>Qué se queda y qué sale (fase 2)</h2>
+  <div class="two">
+    <div class="box" style="--c:#2f6b34"><h3>Funcionaba, se queda</h3><ul>
+      <li>Titular «Las marcas no se muestran, se interpretan».</li>
+      <li>Serif editorial + Archivo, ahora sólo en Servicios y textos largos.</li>
+      <li>Índice numerado de proyectos.</li>
+      <li>«Vendemos emociones…», ahora dentro de Sobre mí.</li>
+      <li>El circo y la foto de la intro, con su frase.</li>
+    </ul></div>
+    <div class="box" style="--c:#9c3423"><h3>Confundía, sale</h3><ul>
+      <li>Retratos de actor en la portada: decían «actor» antes que «creativo».</li>
+      <li>Anuncios (McDonald's, Lidl, Click&amp;Boat, Fripozo): pasan a la Web 2.</li>
+      <li>«Delante de cámara» en el menú y la cuarta disciplina «Artistic».</li>
+      <li>Direcciones B y C: B dispersaba y C exigía material que no tenemos.</li>
+      <li>Datos que no explican qué ofreces (ER, likes sueltos).</li>
+    </ul></div>
+  </div>
+
+  <h2>Secciones que se integran</h2>
+  <div class="map">
+    <div>1 · Home</div><div class="arr">→</div><div class="new">Home: propuesta + 3 proyectos + 3 datos</div>
+    <div>2 · Selected Work</div><div class="arr">→</div><div class="new">Trabajo: 2 casos abiertos + índice</div>
+    <div>3 · Creative / Content / Social</div><div class="arr">↘</div><div class="new" style="grid-row:span 2">Servicios: cada disciplina es una modalidad, con el problema que resuelve y el proceso común</div>
+    <div>4 · How I Work</div><div class="arr">↗</div>
+    <div>5 · About</div><div class="arr">→</div><div class="new">Sobre mí: historia + filosofía + enlace a la Web 2</div>
+    <div>6 · Contact</div><div class="arr">→</div><div class="new">Contacto: qué contarme + correo</div>
+  </div>
+  <p class="lede" style="margin-top:14px">Por qué: Creative, Content y Social coinciden casi uno a uno con las tres modalidades. Separadas, el visitante leería lo mismo dos veces. Juntas, cada tarjeta responde «qué haces» y «cómo te contrato» a la vez.</p>
+
+  <h2>Lo que recupera de la web antigua</h2>
+  <div class="two">
+    <div class="box"><h3>Antes</h3><ul><li>Asesoría · Dirección adjunta · Dirección creativa</li><li>«¿Por qué necesitas un director creativo?»</li><li>«Si esto te suena familiar…»</li></ul></div>
+    <div class="box" style="--c:#c2412d"><h3>Ahora</h3><ul><li>Vuelven tus tres planes: Asesoría estratégica · Dirección adjunta · Dirección creativa</li><li>Sin precios ni compromisos: cada modalidad dice para quién es, qué incluye y en qué formato</li><li>Cada plan abre con lo que se dice quien lo necesita y responde con lo que obtiene</li></ul></div>
+  </div>
+
+  <h2>Pendiente de tu decisión</h2>
+  <ul class="dec">
+    <li><b>Maltín Polar</b><span>Fuera de esta web. Queda para la de creador de contenido y artista.</span></li>
+    <li><b>Pau Mueller: título del EP</b><span>Usé «¿Qué va a pasar?», que es el rótulo de esa página en tu portafolio antiguo. Confírmalo.</span></li>
+    <li><b>País de Vensol y Eposak</b><span>No aparece en los CVs, así que no lo puse.</span></li>
+    <li><b>Lugó Lugó: +60% o +180%</b><span>Los CVs dicen +60% de interacción; un portafolio dice +180%. Dejé +60%.</span></li>
+    <li><b>Idioma</b><span>Nombres de sección en inglés, como propones, y textos en español. Alternativas: todo en español, o inglés con versión en español.</span></li>
+    <li><b>Datos de los casos</b><span>Sólo tengo el +60% de Lugó Lugó. Para Error de lectura, Vensol, Spozz y Madman necesito un dato o un resultado real, o los dejamos sin cifra.</span></li>
+    <li><b>Material de Spozz y Madman</b><span>No tengo imágenes; por eso van sólo en el índice.</span></li>
+    <li><b>Ciudad</b><span>Pie con «Barcelona · Madrid». Se puede quitar.</span></li>
+  </ul>
+</div></main>
+
+<script>
+(() => {
+  const views=document.querySelectorAll('[data-view]'),tabs=document.querySelectorAll('.sw [data-go]');
+  const show=id=>{views.forEach(v=>v.classList.toggle('on',v.dataset.view===id));tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.go===id)));scrollTo({top:0})};
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.go)));
+})();
+</script>
 
 </body></html>
